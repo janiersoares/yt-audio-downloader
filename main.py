@@ -1,7 +1,5 @@
 from yt_dlp import YoutubeDL
 
-TEST_VIDEO_URL = "https://youtu.be/nHXXyKfzcV8?si=0fwSRfNmCQC-5VkG"
-
 options = {
     'format': 'bestaudio/best',
     'outtmpl': 'downloads/%(title)s.%(ext)s',
@@ -15,5 +13,11 @@ options = {
     }]
 }
 
+def ask_url():
+    url = input("Enter the YouTube video URL: ").strip()
+    return url
+
+url = ask_url()
+
 with YoutubeDL(options) as ydl:
-    ydl.download([TEST_VIDEO_URL])
+    ydl.download([url])
